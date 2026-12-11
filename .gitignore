@@ -1,0 +1,45 @@
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+
+# Raw and processed datasets
+data/raw/
+data/processed/
+
+# Database files
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Testing cache
+.pytest_cache/
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
