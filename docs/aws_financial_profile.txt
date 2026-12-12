@@ -1,0 +1,92 @@
+﻿============================================================
+FINOPSFLOW - AWS FINANCIAL PROFILING
+============================================================
+
+Dataset Shape:
+(91264, 10)
+
+Memory Usage:
+14.78 MiB
+
+Usage Date Range:
+Start: 2018-12-01 00:00:00+00:00
+End: 2019-01-01 00:00:00+00:00
+
+Data Quality Checks:
+Missing or invalid costs: 0
+Missing or invalid usage: 0
+Missing or invalid start dates: 0
+Missing or invalid end dates: 0
+Missing currencies: 0
+Missing line item IDs: 0
+Repeated non-null line item IDs: 90494
+End before start: 0
+
+Cost Distribution:
+Positive Cost Records: 28933
+Zero Cost Records: 62331
+Negative Cost Records: 0
+
+Billing Currencies:
+line_item_currency_code
+USD    91264
+Name: count, dtype: int64
+
+Total Unblended Cost by Currency:
+line_item_currency_code
+USD    408.375992
+Name: line_item_unblended_cost, dtype: float64
+
+AWS Services:
+line_item_product_code
+AmazonEC2           39350
+AmazonS3            33672
+AmazonGuardDuty      8793
+AWSCloudTrail        4483
+AWSGlue              2237
+AmazonQuickSight     2004
+AmazonSNS             306
+AWSEvents             283
+awskms                 32
+AmazonRDS              31
+AWSQueueService        25
+AWSBudgets             18
+AmazonGlacier          15
+AWSConfig               8
+AmazonAthena            5
+AmazonCloudWatch        2
+Name: count, dtype: int64
+
+Billing Charge Types:
+line_item_line_item_type
+Usage              84488
+DiscountedUsage     6767
+RIFee                  9
+Name: count, dtype: int64
+
+Unblended Cost by Currency and Service:
+line_item_currency_code  line_item_product_code
+USD                      AmazonEC2                 364.691525
+                         AmazonQuickSight           40.580645
+                         AWSConfig                   2.111000
+                         AmazonGuardDuty             0.493463
+                         AmazonS3                    0.271320
+                         AmazonRDS                   0.224512
+                         AmazonAthena                0.002950
+                         AWSEvents                   0.000577
+                         AmazonCloudWatch            0.000000
+                         AWSQueueService             0.000000
+                         AWSGlue                     0.000000
+                         AWSBudgets                  0.000000
+                         AWSCloudTrail               0.000000
+                         AmazonGlacier               0.000000
+                         AmazonSNS                   0.000000
+                         awskms                      0.000000
+Name: line_item_unblended_cost, dtype: float64
+
+Unblended Cost by Currency and Charge Type:
+line_item_currency_code  line_item_line_item_type
+USD                      DiscountedUsage               0.000000
+                         RIFee                       152.296800
+                         Usage                       256.079192
+Name: line_item_unblended_cost, dtype: float64

@@ -1,0 +1,207 @@
+﻿============================================================
+FINOPSFLOW - AWS DATA EXPLORATION
+============================================================
+
+File Name: Dec2018-WorkshopCUR-00001.csv
+File Size: 101.39 MiB
+
+Total Columns: 127
+
+AWS Dataset Columns:
+------------------------------------------------------------
+1. identity_line_item_id
+2. identity_time_interval
+3. bill_invoice_id
+4. bill_billing_entity
+5. bill_bill_type
+6. bill_payer_account_id
+7. bill_billing_period_start_date
+8. bill_billing_period_end_date
+9. line_item_usage_account_id
+10. line_item_line_item_type
+11. line_item_usage_start_date
+12. line_item_usage_end_date
+13. line_item_product_code
+14. line_item_usage_type
+15. line_item_operation
+16. line_item_availability_zone
+17. line_item_resource_id
+18. line_item_usage_amount
+19. line_item_normalization_factor
+20. line_item_normalized_usage_amount
+21. line_item_currency_code
+22. line_item_unblended_rate
+23. line_item_unblended_cost
+24. line_item_blended_rate
+25. line_item_blended_cost
+26. line_item_line_item_description
+27. line_item_tax_type
+28. line_item_legal_entity
+29. product_product_name
+30. product_availability
+31. product_capacitystatus
+32. product_clock_speed
+33. product_current_generation
+34. product_database_engine
+35. product_dedicated_ebs_throughput
+36. product_deployment_option
+37. product_description
+38. product_durability
+39. product_ecu
+40. product_edition
+41. product_engine_code
+42. product_enhanced_networking_supported
+43. product_event_type
+44. product_free_query_types
+45. product_from_location
+46. product_from_location_type
+47. product_group
+48. product_group_description
+49. product_instance_family
+50. product_instance_type
+51. product_instance_type_family
+52. product_license_model
+53. product_location
+54. product_location_type
+55. product_max_iops_burst_performance
+56. product_max_iopsvolume
+57. product_max_throughputvolume
+58. product_max_volume_size
+59. product_memory
+60. product_message_delivery_frequency
+61. product_message_delivery_order
+62. product_min_volume_size
+63. product_network_performance
+64. product_normalization_size_factor
+65. product_operating_system
+66. product_operation
+67. product_physical_processor
+68. product_pre_installed_sw
+69. product_processor_architecture
+70. product_processor_features
+71. product_product_family
+72. product_queue_type
+73. product_region
+74. product_servicecode
+75. product_servicename
+76. product_sku
+77. product_storage
+78. product_storage_class
+79. product_storage_media
+80. product_subscription_type
+81. product_tenancy
+82. product_to_location
+83. product_to_location_type
+84. product_transfer_type
+85. product_usagetype
+86. product_vcpu
+87. product_version
+88. product_volume_type
+89. pricing_lease_contract_length
+90. pricing_offering_class
+91. pricing_purchase_option
+92. pricing_rate_id
+93. pricing_public_on_demand_cost
+94. pricing_public_on_demand_rate
+95. pricing_term
+96. pricing_unit
+97. reservation_amortized_upfront_cost_for_usage
+98. reservation_amortized_upfront_fee_for_billing_period
+99. reservation_effective_cost
+100. reservation_end_time
+101. reservation_modification_status
+102. reservation_normalized_units_per_reservation
+103. reservation_number_of_reservations
+104. reservation_recurring_fee_for_usage
+105. reservation_reservation_a_r_n
+106. reservation_start_time
+107. reservation_subscription_id
+108. reservation_total_reserved_normalized_units
+109. reservation_total_reserved_units
+110. reservation_units_per_reservation
+111. reservation_unused_amortized_upfront_fee_for_billing_period
+112. reservation_unused_normalized_unit_quantity
+113. reservation_unused_quantity
+114. reservation_unused_recurring_fee
+115. reservation_upfront_value
+116. resource_tags_aws_autoscaling_group_name
+117. resource_tags_aws_created_by
+118. resource_tags_aws_ec2spot_fleet_request_id
+119. resource_tags_user_cost_center
+120. resource_tags_user_department
+121. resource_tags_user_environment
+122. resource_tags_user_name
+123. resource_tags_user_workload
+124. resource_tags_user_workload_type
+125. product_category
+126. resource_tags_user_tag21_nov
+127. month
+
+============================================================
+AWS SAMPLE DATA EXPLORATION
+============================================================
+
+Sample Shape:
+(1000, 127)
+
+Data Type Distribution:
+str        76
+float64    45
+int64       6
+Name: count, dtype: int64
+
+Sample Memory Usage: 1.58 MiB
+
+Top 20 Columns with Missing Values:
+line_item_tax_type                       100.0
+product_event_type                       100.0
+product_free_query_types                 100.0
+product_deployment_option                100.0
+product_min_volume_size                  100.0
+product_message_delivery_order           100.0
+product_message_delivery_frequency       100.0
+product_engine_code                      100.0
+product_enhanced_networking_supported    100.0
+product_database_engine                  100.0
+product_dedicated_ebs_throughput         100.0
+product_description                      100.0
+product_version                          100.0
+product_queue_type                       100.0
+product_pre_installed_sw                 100.0
+resource_tags_user_name                  100.0
+resource_tags_user_tag21_nov             100.0
+product_category                         100.0
+resource_tags_user_workload_type         100.0
+product_storage_class                     99.5
+dtype: float64
+
+Sample Billing Records:
+line_item_usage_start_date line_item_product_code line_item_line_item_type  line_item_usage_amount  line_item_unblended_cost line_item_currency_code product_region pricing_unit
+   2018-12-01 11:00:00.000              AmazonEC2                    Usage            1.000000e+00                    0.0035                     USD      us-east-1          NaN
+   2018-12-01 11:00:00.000        AmazonGuardDuty                    Usage            4.500000e+01                    0.0000                     USD      us-east-1       Events
+   2018-12-01 11:00:00.000        AmazonGuardDuty                    Usage            2.863820e-05                    0.0000                     USD      us-east-1           GB
+   2018-12-01 11:00:00.000       AmazonQuickSight                    Usage            1.344086e-03                    0.0000                     USD         global         User
+   2018-12-01 11:00:00.000               AmazonS3                    Usage            4.000000e+01                    0.0000                     USD      us-east-1          NaN
+   2018-12-01 11:00:00.000               AmazonS3                    Usage            6.985000e-07                    0.0000                     USD      us-east-1           GB
+   2018-12-01 11:00:00.000               AmazonS3                    Usage            7.004000e-07                    0.0000                     USD      us-east-1           GB
+   2018-12-01 11:00:00.000               AmazonS3                    Usage            6.994000e-07                    0.0000                     USD      us-east-1           GB
+   2018-12-01 11:00:00.000               AmazonS3                    Usage            6.976000e-07                    0.0000                     USD      us-east-1           GB
+   2018-12-01 11:00:00.000               AmazonS3                    Usage            7.013000e-07                    0.0000                     USD      us-east-1           GB
+
+AWS Services in Sample:
+line_item_product_code
+AmazonS3            459
+AmazonEC2           333
+AmazonGuardDuty     105
+AWSCloudTrail        53
+AmazonQuickSight     24
+AWSGlue              23
+AmazonSNS             3
+Name: count, dtype: int64
+
+Billing Charge Types in Sample:
+line_item_line_item_type
+Usage              968
+DiscountedUsage     23
+RIFee                9
+Name: count, dtype: int64

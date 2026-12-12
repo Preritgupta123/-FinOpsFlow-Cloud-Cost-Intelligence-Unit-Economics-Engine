@@ -1,0 +1,46 @@
+﻿============================================================
+FINOPSFLOW - FULL AWS DATA PROFILING
+============================================================
+Chunk 1: 10,000 rows processed
+Chunk 2: 10,000 rows processed
+Chunk 3: 10,000 rows processed
+Chunk 4: 10,000 rows processed
+Chunk 5: 10,000 rows processed
+Chunk 6: 10,000 rows processed
+Chunk 7: 10,000 rows processed
+Chunk 8: 10,000 rows processed
+Chunk 9: 10,000 rows processed
+Chunk 10: 1,264 rows processed
+
+============================================================
+FULL DATASET SUMMARY
+============================================================
+Total Rows: 91,264
+Total Columns: 127
+Total Chunks: 10
+
+Top 20 Columns with Missing Values:
+line_item_tax_type                              100.00
+product_deployment_option                       100.00
+product_database_engine                         100.00
+product_min_volume_size                         100.00
+product_engine_code                             100.00
+resource_tags_user_tag21_nov                    100.00
+product_pre_installed_sw                        100.00
+resource_tags_user_workload_type                100.00
+product_category                                100.00
+product_version                                 100.00
+product_description                              99.99
+product_free_query_types                         99.99
+reservation_total_reserved_normalized_units      99.99
+reservation_number_of_reservations               99.99
+reservation_normalized_units_per_reservation     99.99
+reservation_units_per_reservation                99.99
+reservation_total_reserved_units                 99.99
+reservation_modification_status                  99.99
+reservation_start_time                           99.99
+reservation_end_time                             99.99
+dtype: float64
+
+Completely Empty Columns:
+['line_item_tax_type', 'product_database_engine', 'product_deployment_option', 'product_engine_code', 'product_min_volume_size', 'product_pre_installed_sw', 'resource_tags_user_workload_type', 'resource_tags_user_tag21_nov']

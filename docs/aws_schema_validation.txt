@@ -1,0 +1,34 @@
+﻿============================================================
+FINOPSFLOW - AWS SCHEMA VALIDATION
+============================================================
+
+Configuration Details:
+Provider: AWS
+Source Format: CUR
+Schema Version: 1.0
+
+Column Groups:
+identity_and_billing: 9 columns
+usage_and_resources: 12 columns
+cost_and_pricing: 10 columns
+reservation_information: 8 columns
+cost_allocation_and_product: 6 columns
+
+Schema Summary:
+Source Columns: 127
+Configured Columns: 45
+Unique Configured Columns: 45
+Excluded Columns: 82
+
+Validation Checks:
+Missing Source Columns: 0
+Duplicate Configured Columns: 0
+Missing Primary Key Columns: 0
+
+Column Reduction: 64.57%
+
+Primary Key:
+['identity_line_item_id', 'identity_time_interval']
+
+SCHEMA VALIDATION SUCCESSFUL
+AWS configuration is ready for initial ingestion.

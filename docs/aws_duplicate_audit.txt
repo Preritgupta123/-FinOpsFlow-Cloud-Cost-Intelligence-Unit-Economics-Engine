@@ -1,0 +1,56 @@
+﻿============================================================
+FINOPSFLOW - AWS DUPLICATE AUDIT
+============================================================
+
+Total Records: 91,264
+
+Unique Line Item IDs:
+770
+
+Exact Duplicate Records:
+0
+
+Candidate Key Analysis:
+------------------------------------------------------------
+
+Key: Line Item ID
+Distinct Combinations: 770
+Repeated Combinations: 90,494
+Rows with Missing Key Fields: 0
+
+Key: ID + Time Interval
+Distinct Combinations: 91,264
+Repeated Combinations: 0
+Rows with Missing Key Fields: 0
+
+Key: ID + Usage Period
+Distinct Combinations: 91,264
+Repeated Combinations: 0
+Rows with Missing Key Fields: 0
+
+Key: ID + Usage Period + Account
+Distinct Combinations: 91,264
+Repeated Combinations: 0
+Rows with Missing Key Fields: 0
+
+Key: ID + Period + Account + Resource + Charge
+Distinct Combinations: 91,264
+Repeated Combinations: 0
+Rows with Missing Key Fields: 18,300
+
+Line Item ID Frequency Statistics:
+count    770.00
+mean     118.52
+std      232.92
+min        1.00
+25%        2.00
+50%       10.00
+75%       95.75
+max      744.00
+Name: count, dtype: float64
+
+Maximum Occurrences of a Single ID:
+744
+
+Audit Complete.
+No records were modified or deleted.
