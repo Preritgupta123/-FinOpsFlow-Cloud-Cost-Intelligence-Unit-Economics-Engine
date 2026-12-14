@@ -1,0 +1,48 @@
+
+{
+    "provider": "AWS",
+    "schema_version": "1.0",
+    "default_type": "string",
+    "decimal_settings": {
+        "precision": 28,
+        "scale": 12,
+        "allow_rounding": false
+    },
+    "decimal_columns": [
+        "line_item_usage_amount",
+        "line_item_unblended_rate",
+        "line_item_unblended_cost",
+        "line_item_blended_cost",
+        "pricing_public_on_demand_cost",
+        "pricing_public_on_demand_rate",
+        "reservation_effective_cost",
+        "reservation_amortized_upfront_cost_for_usage",
+        "reservation_recurring_fee_for_usage",
+        "reservation_amortized_upfront_fee_for_billing_period",
+        "reservation_unused_amortized_upfront_fee_for_billing_period",
+        "reservation_unused_recurring_fee",
+        "reservation_upfront_value"
+    ],
+    "timestamp_settings": {
+        "timezone": "UTC",
+        "unit": "us"
+    },
+    "timestamp_columns": [
+        "bill_billing_period_start_date",
+        "bill_billing_period_end_date",
+        "line_item_usage_start_date",
+        "line_item_usage_end_date"
+    ],
+    "nullable_decimal_columns": [
+        "line_item_unblended_rate",
+        "pricing_public_on_demand_rate"
+    ],
+    "required_non_null_columns": [
+        "identity_line_item_id",
+        "identity_time_interval",
+        "line_item_usage_start_date",
+        "line_item_usage_end_date",
+        "line_item_currency_code",
+        "line_item_unblended_cost"
+    ]
+}

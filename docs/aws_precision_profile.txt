@@ -1,0 +1,155 @@
+﻿
+======================================================================
+FINOPSFLOW - AWS DECIMAL PRECISION PROFILE
+======================================================================
+
+Candidate numeric columns: 13
+
+----------------------------------------------------------------------
+Column: line_item_usage_amount
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 4
+Maximum scale: 10
+Required precision: 14
+Suggested minimum type: DECIMAL(14, 10)
+Numeric total: 274322.6626248688
+
+----------------------------------------------------------------------
+Column: line_item_unblended_rate
+Valid values: 90,370
+Missing values: 894
+Invalid values: 0
+Maximum integer digits: 2
+Maximum scale: 10
+Required precision: 12
+Suggested minimum type: DECIMAL(12, 10)
+Numeric total: 11317.0100796000
+
+----------------------------------------------------------------------
+Column: line_item_unblended_cost
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 2
+Maximum scale: 10
+Required precision: 12
+Suggested minimum type: DECIMAL(12, 10)
+Numeric total: 408.3759924354
+
+----------------------------------------------------------------------
+Column: line_item_blended_cost
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 2
+Maximum scale: 10
+Required precision: 12
+Suggested minimum type: DECIMAL(12, 10)
+Numeric total: 408.3759951250
+
+----------------------------------------------------------------------
+Column: pricing_public_on_demand_cost
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 1
+Maximum scale: 11
+Required precision: 12
+Suggested minimum type: DECIMAL(12, 11)
+Numeric total: 580.76207306740
+
+----------------------------------------------------------------------
+Column: pricing_public_on_demand_rate
+Valid values: 90,359
+Missing values: 905
+Invalid values: 0
+Maximum integer digits: 2
+Maximum scale: 10
+Required precision: 12
+Suggested minimum type: DECIMAL(12, 10)
+Numeric total: 12633.2606244000
+
+----------------------------------------------------------------------
+Column: reservation_effective_cost
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 0
+Maximum scale: 8
+Required precision: 8
+Suggested minimum type: DECIMAL(8, 8)
+Numeric total: 230.89553138
+
+----------------------------------------------------------------------
+Column: reservation_amortized_upfront_cost_for_usage
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 0
+Maximum scale: 8
+Required precision: 8
+Suggested minimum type: DECIMAL(8, 8)
+Numeric total: 108.98653138
+
+----------------------------------------------------------------------
+Column: reservation_recurring_fee_for_usage
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 0
+Maximum scale: 4
+Required precision: 4
+Suggested minimum type: DECIMAL(4, 4)
+Numeric total: 121.9090
+
+----------------------------------------------------------------------
+Column: reservation_amortized_upfront_fee_for_billing_period
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 2
+Maximum scale: 8
+Required precision: 10
+Suggested minimum type: DECIMAL(10, 8)
+Numeric total: 131.47397260
+
+----------------------------------------------------------------------
+Column: reservation_unused_amortized_upfront_fee_for_billing_period
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 2
+Maximum scale: 8
+Required precision: 10
+Suggested minimum type: DECIMAL(10, 8)
+Numeric total: 22.48744292
+
+----------------------------------------------------------------------
+Column: reservation_unused_recurring_fee
+Valid values: 91,264
+Missing values: 0
+Invalid values: 0
+Maximum integer digits: 2
+Maximum scale: 4
+Required precision: 6
+Suggested minimum type: DECIMAL(6, 4)
+Numeric total: 30.3878
+
+----------------------------------------------------------------------
+Column: resource_tags_user_cost_center
+Valid values: 0
+Missing values: 75,381
+Invalid values: 15,883
+Maximum integer digits: 0
+Maximum scale: 0
+Required precision: 1
+Suggested minimum type: DECIMAL(1, 0)
+Numeric total: 0
+WARNING: Non-numeric values detected
+WARNING: No valid numeric values
+
+======================================================================
+PRECISION PROFILING COMPLETED
+======================================================================
