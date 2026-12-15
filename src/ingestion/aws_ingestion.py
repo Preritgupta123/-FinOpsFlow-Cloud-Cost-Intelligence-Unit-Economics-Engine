@@ -1,4 +1,4 @@
-
+from src.validation.aws_quality import run_aws_quality_gate
 from pathlib import Path
 import logging
 import json
@@ -6,6 +6,11 @@ import pandas as pd
 from collections import Counter
 from decimal import Decimal, InvalidOperation, localcontext
 import pyarrow as pa
+
+from src.validation.aws_quality import (
+    calculate_financial_totals,
+    run_aws_quality_gate
+)
 
 # Project root directory
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -649,6 +654,67 @@ def convert_string_columns(df, type_config):
 
     return df
 
+
+# ============================================================
+# PARQUET EXPORT
+# ============================================================
+
+def export_to_parquet(df: pd.DataFrame) -> Path:
+    """Export validated AWS billing data to Parquet."""
+
+    logging.info("=" * 60)
+    logging.info("AWS PARQUET EXPORT")
+    logging.info("=" * 60)
+
+    output_file = (
+        Path(__file__).resolve().parents[2]
+        / "data"
+        / "processed"
+        / "staging"
+        / "aws"
+        / "aws_billing_staging.parquet"
+    )
+
+    output_file.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    df.to_parquet(
+        output_file,
+        engine="pyarrow",
+        compression="snappy",
+        index=False
+    )
+
+    file_size = (
+        output_file.stat().st_size / 1024**2
+    )
+
+    logging.info(
+        "Parquet file created: %s",
+        output_file
+    )
+
+    logging.info(
+        "Exported records: %s",
+        f"{len(df):,}"
+    )
+
+    logging.info(
+        "Exported columns: %d",
+        len(df.columns)
+    )
+
+    logging.info(
+        "Parquet file size: %.2f MiB",
+        file_size
+    )
+
+    logging.info("Parquet export completed successfully")
+
+    return output_file
+
 def main():
     """Main entry point for AWS ingestion."""
 
@@ -667,6 +733,29 @@ def main():
     type_config = load_type_config(selected_columns)
 
     df = read_source_data(selected_columns)
+        # Capture original source metrics
+    expected_row_count = len(df)
+
+    source_financial_df = df[
+        [
+            "line_item_currency_code",
+            "line_item_unblended_cost"
+        ]
+    ].copy()
+
+    source_financial_df["line_item_unblended_cost"] = (
+        source_financial_df["line_item_unblended_cost"]
+        .map(lambda value: Decimal(str(value)))
+    )
+
+    source_totals = calculate_financial_totals(
+        source_financial_df
+    )
+
+    logging.info(
+        "Original source financial totals: %s",
+        source_totals
+    )
 
     # Convert financial columns
     df = convert_decimal_columns(df, type_config)
@@ -676,7 +765,92 @@ def main():
 
     # Convert string columns and handle missing values
     df = convert_string_columns(df, type_config)
+    # Prepare quality gate configuration
+    decimal_columns = type_config["decimal_columns"]
 
+    timestamp_columns = type_config["timestamp_columns"]
+
+    required_columns = type_config["required_non_null_columns"]
+
+    precision = type_config["decimal_settings"]["precision"]
+
+    scale = type_config["decimal_settings"]["scale"]
+
+    string_columns = [
+        column
+        for column in selected_columns
+        if column not in decimal_columns
+        and column not in timestamp_columns
+    ]
+    # Execute integrated AWS quality gate
+    validated_totals = run_aws_quality_gate(
+        df=df,
+        expected_row_count=expected_row_count,
+        expected_columns=selected_columns,
+        decimal_columns=decimal_columns,
+        timestamp_columns=timestamp_columns,
+        string_columns=string_columns,
+        precision=precision,
+        scale=scale,
+        required_columns=required_columns,
+        primary_key=primary_key,
+        source_totals=source_totals
+    )
+    logging.info(
+        "Validated financial totals: %s",
+        validated_totals
+    )
+    
+    logging.info(
+        "AWS quality gate completed successfully"
+    )
+    # Export validated AWS billing data
+    output_file = export_to_parquet(df)
+    
+    # ============================================================
+    # PARQUET ROUND-TRIP VALIDATION
+    # ============================================================
+    
+    logging.info("=" * 60)
+    logging.info("PARQUET OUTPUT VERIFICATION")
+    logging.info("=" * 60)
+    
+    # Read the exported Parquet file
+    exported_df = pd.read_parquet(
+        output_file,
+        engine="pyarrow",
+        dtype_backend="pyarrow"
+    )
+    
+    # Validate the exported dataset
+    exported_totals = run_aws_quality_gate(
+        df=exported_df,
+        expected_row_count=expected_row_count,
+        expected_columns=selected_columns,
+        decimal_columns=decimal_columns,
+        timestamp_columns=timestamp_columns,
+        string_columns=string_columns,
+        precision=precision,
+        scale=scale,
+        required_columns=required_columns,
+        primary_key=primary_key,
+        source_totals=source_totals
+    )
+    
+    logging.info(
+        "Verified Parquet shape: %s",
+        exported_df.shape
+    )
+    
+    logging.info(
+        "Verified Parquet financial totals: %s",
+        exported_totals
+    )
+    
+    logging.info(
+        "Parquet round-trip validation passed"
+    )
+    
     logging.info("=" * 60)
     logging.info("DATA TYPE CONVERSION SUMMARY")
     logging.info("=" * 60)

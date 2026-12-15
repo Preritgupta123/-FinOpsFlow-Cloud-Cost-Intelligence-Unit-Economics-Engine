@@ -3,7 +3,8 @@ import logging
 import pandas as pd
 import pyarrow as pa
 import re
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation, localcontext
+
 
 
 class DataQualityError(Exception):
@@ -167,8 +168,8 @@ def validate_data_types(
         pa.timestamp("us", tz="UTC")
     )
 
-    string_dtype = pd.StringDtype(
-        storage="pyarrow"
+    string_dtype = pd.ArrowDtype(
+    pa.string()
     )
 
     # Group columns by expected type
@@ -883,3 +884,320 @@ def validate_domain_values(
         )
 
     logging.info("Domain value validation passed")
+
+
+def calculate_financial_totals(
+    df: pd.DataFrame,
+    cost_column: str = "line_item_unblended_cost",
+    currency_column: str = "line_item_currency_code"
+) -> dict[str, Decimal]:
+    """
+    Calculate exact financial totals grouped by currency.
+
+    Supports raw string values and converted Decimal values.
+    Rejects missing, invalid and non-finite financial values.
+    """
+
+    logging.info("Calculating financial totals")
+
+    # 1. Validate required columns
+    required_columns = [
+        cost_column,
+        currency_column
+    ]
+
+    missing_columns = [
+        column
+        for column in required_columns
+        if column not in df.columns
+    ]
+
+    if missing_columns:
+        raise DataQualityError(
+            f"Missing financial columns: {missing_columns}"
+        )
+
+    # 2. Reject empty datasets
+    if df.empty:
+        raise DataQualityError(
+            "Cannot calculate totals for an empty dataset"
+        )
+
+    # 3. Initialize currency totals
+    totals = {}
+
+    # 4. Calculate totals using Decimal arithmetic
+    with localcontext() as context:
+
+        context.prec = 50
+
+        for row_number, (currency, cost) in enumerate(
+            zip(df[currency_column], df[cost_column]),
+            start=1
+        ):
+
+            # Validate currency
+            if (
+                pd.isna(currency)
+                or not isinstance(currency, str)
+                or not currency.strip()
+            ):
+                raise DataQualityError(
+                    f"Invalid currency at row {row_number}"
+                )
+
+            # Validate missing cost
+            if pd.isna(cost):
+                raise DataQualityError(
+                    f"Missing cost at row {row_number}"
+                )
+
+            # Accept only raw strings or Decimal values
+            if not isinstance(cost, (str, Decimal)):
+                raise DataQualityError(
+                    f"Unsupported cost type at row {row_number}"
+                )
+
+            # Convert source value to Decimal
+            try:
+                decimal_cost = Decimal(cost)
+
+            except (InvalidOperation, ValueError) as error:
+                raise DataQualityError(
+                    f"Invalid cost at row {row_number}: {cost}"
+                ) from error
+
+            # Reject NaN and Infinity
+            if not decimal_cost.is_finite():
+                raise DataQualityError(
+                    f"Non-finite cost at row {row_number}"
+                )
+
+            # Aggregate separately by currency
+            totals[currency] = (
+                totals.get(currency, Decimal("0"))
+                + decimal_cost
+            )
+
+    # 5. Log financial totals
+    for currency, total in sorted(totals.items()):
+
+        logging.info(
+            "Financial total (%s): %s",
+            currency,
+            total
+        )
+
+    return totals
+
+
+def validate_financial_reconciliation(
+    source_totals: dict[str, Decimal],
+    target_totals: dict[str, Decimal]
+) -> None:
+    """
+    Compare source and target financial totals by currency.
+
+    Raises DataQualityError when financial discrepancies
+    or currency mismatches are detected.
+    """
+
+    logging.info("=" * 60)
+    logging.info("FINANCIAL RECONCILIATION")
+    logging.info("=" * 60)
+
+    errors = []
+
+    # 1. Validate financial totals
+    if not source_totals:
+        raise DataQualityError(
+            "Source financial totals cannot be empty"
+        )
+
+    if not target_totals:
+        raise DataQualityError(
+            "Target financial totals cannot be empty"
+        )
+
+    # 2. Identify currency sets
+    source_currencies = set(source_totals)
+    target_currencies = set(target_totals)
+
+    # 3. Detect missing currencies
+    missing_currencies = (
+        source_currencies - target_currencies
+    )
+
+    if missing_currencies:
+        errors.append(
+            f"Missing target currencies: "
+            f"{sorted(missing_currencies)}"
+        )
+
+    # 4. Detect unexpected currencies
+    unexpected_currencies = (
+        target_currencies - source_currencies
+    )
+
+    if unexpected_currencies:
+        errors.append(
+            f"Unexpected target currencies: "
+            f"{sorted(unexpected_currencies)}"
+        )
+
+    # 5. Identify common currencies
+    common_currencies = (
+        source_currencies & target_currencies
+    )
+
+    # 6. Compare financial totals
+    with localcontext() as context:
+
+        context.prec = 50
+
+        for currency in sorted(common_currencies):
+
+            source_cost = source_totals[currency]
+            target_cost = target_totals[currency]
+
+            # Validate financial data types
+            if (
+                not isinstance(source_cost, Decimal)
+                or not isinstance(target_cost, Decimal)
+            ):
+                errors.append(
+                    f"Invalid financial total type "
+                    f"for {currency}"
+                )
+                continue
+
+            # Reject non-finite values
+            if (
+                not source_cost.is_finite()
+                or not target_cost.is_finite()
+            ):
+                errors.append(
+                    f"Non-finite financial total "
+                    f"for {currency}"
+                )
+                continue
+
+            difference = target_cost - source_cost
+
+            logging.info("Currency: %s", currency)
+            logging.info("Source total: %s", source_cost)
+            logging.info("Target total: %s", target_cost)
+            logging.info("Difference: %s", difference)
+
+            if source_cost != target_cost:
+
+                errors.append(
+                    f"Financial reconciliation mismatch "
+                    f"for {currency}: "
+                    f"source={source_cost}, "
+                    f"target={target_cost}, "
+                    f"difference={difference}"
+                )
+
+            else:
+                logging.info(
+                    "Reconciliation passed for %s",
+                    currency
+                )
+
+    # 7. Raise consolidated validation error
+    if errors:
+
+        for error in errors:
+            logging.error(error)
+
+        raise DataQualityError(
+            "Financial reconciliation failed:\n"
+            + "\n".join(errors)
+        )
+
+    logging.info(
+        "Financial reconciliation passed for "
+        "%d currencies",
+        len(common_currencies)
+    )
+
+
+def run_aws_quality_gate(
+    df: pd.DataFrame,
+    expected_row_count: int,
+    expected_columns: list[str],
+    decimal_columns: list[str],
+    timestamp_columns: list[str],
+    string_columns: list[str],
+    precision: int,
+    scale: int,
+    required_columns: list[str],
+    primary_key: list[str],
+    source_totals: dict[str, Decimal]
+) -> dict[str, Decimal]:
+    """
+    Execute all AWS data quality validations in sequence.
+
+    Stop execution if any validation fails.
+
+    Return the reconciled financial totals when all
+    validations pass.
+    """
+
+    logging.info("=" * 60)
+    logging.info("STARTING AWS DATA QUALITY GATE")
+    logging.info("=" * 60)
+
+    # 1. Structural integrity
+    validate_structural_integrity(
+        df=df,
+        expected_row_count=expected_row_count,
+        expected_columns=expected_columns
+    )
+
+    # 2. Data type validation
+    validate_data_types(
+        df=df,
+        decimal_columns=decimal_columns,
+        timestamp_columns=timestamp_columns,
+        string_columns=string_columns,
+        precision=precision,
+        scale=scale
+    )
+
+    # 3. Required non-null validation
+    validate_required_non_null(
+        df=df,
+        required_columns=required_columns
+    )
+
+    # 4. Primary key uniqueness
+    validate_primary_key_uniqueness(
+        df=df,
+        primary_key=primary_key
+    )
+
+    # 5. Temporal consistency
+    validate_temporal_consistency(df=df)
+
+    # 6. Financial integrity
+    validate_financial_integrity(df=df)
+
+    # 7. Domain value validation
+    validate_domain_values(df=df)
+
+    # 8. Calculate target financial totals
+    target_totals = calculate_financial_totals(df=df)
+
+    # 9. Financial reconciliation
+    validate_financial_reconciliation(
+        source_totals=source_totals,
+        target_totals=target_totals
+    )
+
+    logging.info("=" * 60)
+    logging.info("AWS DATA QUALITY GATE PASSED")
+    logging.info("=" * 60)
+
+    return target_totals

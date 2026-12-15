@@ -2,11 +2,12 @@ import pandas as pd
 import pytest
 from decimal import Decimal
 import pyarrow as pa
-import pyarrow as pa
 from src.validation.aws_quality import validate_required_non_null
 from src.validation.aws_quality import validate_data_types
 from src.validation.aws_quality import validate_primary_key_uniqueness
+from src.validation.aws_quality import calculate_financial_totals
 import logging
+from src.validation.aws_quality import validate_financial_reconciliation
 
 from src.validation.aws_quality import validate_temporal_consistency
 from src.validation.aws_quality import validate_domain_values
@@ -191,9 +192,7 @@ def typed_df():
 
         "ResourceId": pd.Series(
             ["R001", "R002"],
-            dtype=pd.StringDtype(
-                storage="pyarrow"
-            )
+            dtype=pd.ArrowDtype(pa.string())
         )
     })
 
@@ -1015,3 +1014,508 @@ def test_multiple_unknown_line_item_types(
     assert "Unrecognized AWS line item types" in caplog.text
     assert "UnknownChargeA" in caplog.text
     assert "UnknownChargeB" in caplog.text
+
+# ============================================================
+# FINANCIAL TOTAL CALCULATION TESTS
+# ============================================================
+
+@pytest.fixture
+def reconciliation_df():
+
+    return pd.DataFrame({
+        "line_item_currency_code": pd.Series(
+            ["USD", "USD", "USD"],
+            dtype="string[pyarrow]"
+        ),
+        "line_item_unblended_cost": pd.Series(
+            ["100.50", "50.25", "25.25"],
+            dtype="string[pyarrow]"
+        )
+    })
+
+
+def test_financial_totals_raw_strings(
+    reconciliation_df
+):
+
+    totals = calculate_financial_totals(
+        reconciliation_df
+    )
+
+    assert totals == {
+        "USD": Decimal("176.00")
+    }
+
+
+def test_financial_totals_arrow_decimals(
+    reconciliation_df
+):
+
+    reconciliation_df[
+        "line_item_unblended_cost"
+    ] = pd.Series(
+        [
+            Decimal("100.50"),
+            Decimal("50.25"),
+            Decimal("25.25")
+        ],
+        dtype=pd.ArrowDtype(
+            pa.decimal128(28, 12)
+        )
+    )
+
+    totals = calculate_financial_totals(
+        reconciliation_df
+    )
+
+    assert totals == {
+        "USD": Decimal("176.00")
+    }
+
+
+def test_financial_totals_multiple_currencies(
+    reconciliation_df
+):
+
+    reconciliation_df[
+        "line_item_currency_code"
+    ] = pd.Series(
+        ["USD", "EUR", "USD"],
+        dtype="string[pyarrow]"
+    )
+
+    totals = calculate_financial_totals(
+        reconciliation_df
+    )
+
+    assert totals == {
+        "USD": Decimal("125.75"),
+        "EUR": Decimal("50.25")
+    }
+
+
+@pytest.mark.parametrize(
+    "costs, expected_total",
+    [
+        (
+            ["100.00", "-50.00", "-25.00"],
+            Decimal("25.00")
+        ),
+        (
+            ["0", "0", "0"],
+            Decimal("0")
+        )
+    ],
+    ids=[
+        "negative-costs",
+        "zero-costs"
+    ]
+)
+def test_financial_totals_signed_costs(
+    reconciliation_df,
+    costs,
+    expected_total
+):
+
+    reconciliation_df[
+        "line_item_unblended_cost"
+    ] = pd.Series(
+        costs,
+        dtype="string[pyarrow]"
+    )
+
+    totals = calculate_financial_totals(
+        reconciliation_df
+    )
+
+    assert totals == {
+        "USD": expected_total
+    }
+
+
+def test_financial_totals_high_precision(
+    reconciliation_df
+):
+
+    reconciliation_df[
+        "line_item_unblended_cost"
+    ] = pd.Series(
+        [
+            "0.123456789012",
+            "0.000000000001",
+            "0.000000000001"
+        ],
+        dtype="string[pyarrow]"
+    )
+
+    totals = calculate_financial_totals(
+        reconciliation_df
+    )
+
+    assert totals == {
+        "USD": Decimal("0.123456789014")
+    }
+
+def test_financial_totals_empty_dataset(
+    reconciliation_df
+):
+
+    empty_df = reconciliation_df.iloc[0:0]
+
+    with pytest.raises(DataQualityError):
+        calculate_financial_totals(empty_df)
+
+
+@pytest.mark.parametrize(
+    "column",
+    [
+        "line_item_unblended_cost",
+        "line_item_currency_code"
+    ],
+    ids=[
+        "missing-cost-column",
+        "missing-currency-column"
+    ]
+)
+def test_financial_totals_missing_columns(
+    reconciliation_df,
+    column
+):
+
+    invalid_df = reconciliation_df.drop(
+        columns=[column]
+    )
+
+    with pytest.raises(DataQualityError):
+        calculate_financial_totals(invalid_df)
+
+
+@pytest.mark.parametrize(
+    "column",
+    [
+        "line_item_unblended_cost",
+        "line_item_currency_code"
+    ],
+    ids=[
+        "missing-cost-column",
+        "missing-currency-column"
+    ]
+)
+def test_financial_totals_missing_columns(
+    reconciliation_df,
+    column
+):
+
+    invalid_df = reconciliation_df.drop(
+        columns=[column]
+    )
+
+    with pytest.raises(DataQualityError):
+        calculate_financial_totals(invalid_df)
+
+
+@pytest.mark.parametrize(
+    "invalid_cost",
+    [
+        None,
+        "invalid",
+        "Infinity"
+    ],
+    ids=[
+        "null-cost",
+        "invalid-numeric-string",
+        "infinite-cost"
+    ]
+)
+def test_financial_totals_invalid_costs(
+    reconciliation_df,
+    invalid_cost
+):
+
+    reconciliation_df.loc[
+        0, "line_item_unblended_cost"
+    ] = invalid_cost
+
+    with pytest.raises(DataQualityError):
+        calculate_financial_totals(
+            reconciliation_df
+        )
+
+def test_financial_totals_float_cost(
+    reconciliation_df
+):
+
+    reconciliation_df[
+        "line_item_unblended_cost"
+    ] = [100.50, 50.25, 25.25]
+
+    with pytest.raises(DataQualityError):
+        calculate_financial_totals(
+            reconciliation_df
+        )
+
+@pytest.mark.parametrize(
+    "invalid_currency",
+    [
+        None,
+        "   "
+    ],
+    ids=[
+        "null-currency",
+        "blank-currency"
+    ]
+)
+def test_financial_totals_invalid_currency(
+    reconciliation_df,
+    invalid_currency
+):
+
+    reconciliation_df.loc[
+        0, "line_item_currency_code"
+    ] = invalid_currency
+
+    with pytest.raises(DataQualityError):
+        calculate_financial_totals(
+            reconciliation_df
+        )
+
+
+
+
+# ============================================================
+# FINANCIAL RECONCILIATION COMPARISON TESTS
+# ============================================================
+
+# Tests 1-5: Valid financial reconciliation
+
+@pytest.mark.parametrize(
+    "source, target",
+    [
+        (
+            {"USD": Decimal("100.50")},
+            {"USD": Decimal("100.50")}
+        ),
+        (
+            {
+                "USD": Decimal("100.50"),
+                "EUR": Decimal("50.25")
+            },
+            {
+                "EUR": Decimal("50.25"),
+                "USD": Decimal("100.50")
+            }
+        ),
+        (
+            {"USD": Decimal("-50.00")},
+            {"USD": Decimal("-50.00")}
+        ),
+        (
+            {"USD": Decimal("0")},
+            {"USD": Decimal("0")}
+        ),
+        (
+            {"USD": Decimal("100.00")},
+            {"USD": Decimal("100.000000000000")}
+        )
+    ],
+    ids=[
+        "single-currency",
+        "multiple-currencies",
+        "negative-totals",
+        "zero-totals",
+        "equivalent-decimal-scales"
+    ]
+)
+def test_valid_financial_reconciliation(source, target):
+
+    validate_financial_reconciliation(source, target)
+
+
+# Tests 6-8: Financial discrepancies
+
+@pytest.mark.parametrize(
+    "source_cost, target_cost",
+    [
+        (
+            Decimal("100.00"),
+            Decimal("90.00")
+        ),
+        (
+            Decimal("100.00"),
+            Decimal("110.00")
+        ),
+        (
+            Decimal("408.375992435400"),
+            Decimal("408.375992435401")
+        )
+    ],
+    ids=[
+        "target-cost-lower",
+        "target-cost-higher",
+        "precision-discrepancy"
+    ]
+)
+def test_financial_reconciliation_mismatch(
+    source_cost,
+    target_cost
+):
+
+    source = {"USD": source_cost}
+    target = {"USD": target_cost}
+
+    with pytest.raises(
+        DataQualityError,
+        match="Financial reconciliation mismatch"
+    ):
+        validate_financial_reconciliation(source, target)
+
+
+# Test 9: Missing target currency
+
+def test_reconciliation_missing_currency():
+
+    source = {
+        "USD": Decimal("100"),
+        "EUR": Decimal("50")
+    }
+
+    target = {
+        "USD": Decimal("100")
+    }
+
+    with pytest.raises(
+        DataQualityError,
+        match="Missing target currencies"
+    ):
+        validate_financial_reconciliation(source, target)
+
+
+# Test 10: Unexpected target currency
+
+def test_reconciliation_unexpected_currency():
+
+    source = {
+        "USD": Decimal("100")
+    }
+
+    target = {
+        "USD": Decimal("100"),
+        "GBP": Decimal("25")
+    }
+
+    with pytest.raises(
+        DataQualityError,
+        match="Unexpected target currencies"
+    ):
+        validate_financial_reconciliation(source, target)
+
+
+# Tests 11-12: Empty financial totals
+
+@pytest.mark.parametrize(
+    "source, target, expected_error",
+    [
+        (
+            {},
+            {"USD": Decimal("100")},
+            "Source financial totals cannot be empty"
+        ),
+        (
+            {"USD": Decimal("100")},
+            {},
+            "Target financial totals cannot be empty"
+        )
+    ],
+    ids=[
+        "empty-source",
+        "empty-target"
+    ]
+)
+def test_reconciliation_empty_totals(
+    source,
+    target,
+    expected_error
+):
+
+    with pytest.raises(
+        DataQualityError,
+        match=expected_error
+    ):
+        validate_financial_reconciliation(source, target)
+
+
+# Test 13: Invalid financial data type
+
+def test_reconciliation_invalid_total_type():
+
+    source = {
+        "USD": Decimal("100.50")
+    }
+
+    target = {
+        "USD": 100.50
+    }
+
+    with pytest.raises(
+        DataQualityError,
+        match="Invalid financial total type"
+    ):
+        validate_financial_reconciliation(source, target)
+
+
+# Test 14: Non-finite financial total
+
+def test_reconciliation_non_finite_total():
+
+    source = {
+        "USD": Decimal("100")
+    }
+
+    target = {
+        "USD": Decimal("Infinity")
+    }
+
+    with pytest.raises(
+        DataQualityError,
+        match="Non-finite financial total"
+    ):
+        validate_financial_reconciliation(source, target)
+
+
+# Test 15: Multiple simultaneous discrepancies
+
+def test_reconciliation_multiple_discrepancies():
+
+    source = {
+        "USD": Decimal("100"),
+        "EUR": Decimal("50"),
+        "INR": Decimal("500")
+    }
+
+    target = {
+        "USD": Decimal("90"),
+        "EUR": Decimal("60"),
+        "GBP": Decimal("25")
+    }
+
+    with pytest.raises(DataQualityError) as exc_info:
+
+        validate_financial_reconciliation(source, target)
+
+    error_message = str(exc_info.value)
+
+    assert "Missing target currencies" in error_message
+    assert "INR" in error_message
+
+    assert "Unexpected target currencies" in error_message
+    assert "GBP" in error_message
+
+    assert (
+        "Financial reconciliation mismatch for USD"
+        in error_message
+    )
+
+    assert (
+        "Financial reconciliation mismatch for EUR"
+        in error_message
+    )
