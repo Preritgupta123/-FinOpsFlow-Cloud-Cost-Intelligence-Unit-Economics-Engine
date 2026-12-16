@@ -1,0 +1,56 @@
+
+{
+    "column_groups": {
+        "identity_and_billing": [
+            "BillingAccountId",
+            "BillingAccountName",
+            "BillingProfileId",
+            "InvoiceSectionName",
+            "AccountName",
+            "SubscriptionId",
+            "SubscriptionName",
+            "BillingCurrencyCode",
+            "BillingPeriodStartDate",
+            "BillingPeriodEndDate"
+        ],
+        "usage_and_resources": [
+            "Date",
+            "ResourceId",
+            "ResourceName",
+            "ResourceGroup",
+            "ResourceLocation",
+            "ConsumedService",
+            "ProductName",
+            "ServiceFamily",
+            "MeterId",
+            "MeterName",
+            "MeterCategory",
+            "MeterSubCategory",
+            "UnitOfMeasure",
+            "Quantity"
+        ],
+        "cost_and_pricing": [
+            "EffectivePrice",
+            "CostInBillingCurrency",
+            "UnitPrice",
+            "PayGPrice",
+            "ChargeType",
+            "Frequency",
+            "PricingModel",
+            "PublisherType"
+        ],
+        "commitment_information": [
+            "ReservationId",
+            "ReservationName",
+            "benefitId",
+            "benefitName",
+            "Term",
+            "ProductOrderId"
+        ],
+        "cost_allocation": [
+            "CostCenter",
+            "Tags",
+            "CostAllocationRuleName"
+        ]
+    }
+}

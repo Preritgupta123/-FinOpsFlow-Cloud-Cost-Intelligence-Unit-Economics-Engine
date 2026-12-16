@@ -1,0 +1,69 @@
+
+{
+    "decimal_type": {
+        "precision": 38,
+        "scale": 23
+    },
+    "date_type": {
+        "format": "%m/%d/%Y",
+        "storage": "date32"
+    },
+    "decimal_columns": [
+        "Quantity",
+        "EffectivePrice",
+        "CostInBillingCurrency",
+        "UnitPrice",
+        "PayGPrice"
+    ],
+    "date_columns": [
+        "Date",
+        "BillingPeriodStartDate",
+        "BillingPeriodEndDate"
+    ],
+    "string_columns": [
+        "BillingAccountId",
+        "BillingAccountName",
+        "BillingProfileId",
+        "InvoiceSectionName",
+        "AccountName",
+        "SubscriptionId",
+        "SubscriptionName",
+        "BillingCurrencyCode",
+        "ResourceId",
+        "ResourceName",
+        "ResourceGroup",
+        "ResourceLocation",
+        "ConsumedService",
+        "ProductName",
+        "ServiceFamily",
+        "MeterId",
+        "MeterName",
+        "MeterCategory",
+        "MeterSubCategory",
+        "UnitOfMeasure",
+        "ChargeType",
+        "Frequency",
+        "PricingModel",
+        "PublisherType",
+        "ReservationId",
+        "ReservationName",
+        "benefitId",
+        "benefitName",
+        "Term",
+        "ProductOrderId",
+        "CostCenter",
+        "Tags",
+        "CostAllocationRuleName"
+    ],
+    "nullable_decimal_columns": [],
+    "required_non_null_columns": [
+        "BillingAccountId",
+        "SubscriptionId",
+        "BillingCurrencyCode",
+        "BillingPeriodStartDate",
+        "BillingPeriodEndDate",
+        "Date",
+        "Quantity",
+        "CostInBillingCurrency"
+    ]
+}
