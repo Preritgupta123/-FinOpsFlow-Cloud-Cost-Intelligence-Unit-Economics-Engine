@@ -81,3 +81,24 @@ numbers during ingestion.
 Run the following command from the project root:
 
 python src/explore_azure_data.py
+
+
+## 10. Azure Ingestion Results
+
+- Ingestion status: Completed
+- Records processed: 135,253
+- Columns retained: 41
+- Decimal columns: 5
+- Date columns: 3
+- String columns: 33
+- Runtime data quality checks: 5 passed
+- Parquet round-trip validation: Passed
+- Original CSV size: 134.78 MiB
+- Parquet file size: 2.64 MiB
+- Storage reduction: 98.04%
+- Financial reconciliation difference: 0 USD
+
+Output:
+data/processed/staging/azure/azure_billing_staging.parquet
+
+An extensive Azure unit test suite is deferred.
