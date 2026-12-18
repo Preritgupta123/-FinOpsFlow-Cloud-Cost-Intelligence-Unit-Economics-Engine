@@ -1,0 +1,69 @@
+
+{
+    "source_provider": "AWS",
+    "focus_version": "1.0",
+
+    "direct_mappings": {
+        "AvailabilityZone": "line_item_availability_zone",
+        "BillingAccountId": "bill_payer_account_id",
+        "BillingCurrency": "line_item_currency_code",
+        "BillingPeriodStart": "bill_billing_period_start_date",
+        "BillingPeriodEnd": "bill_billing_period_end_date",
+        "ChargeDescription": "line_item_line_item_description",
+        "ChargePeriodStart": "line_item_usage_start_date",
+        "ChargePeriodEnd": "line_item_usage_end_date",
+        "ResourceId": "line_item_resource_id",
+        "SubAccountId": "line_item_usage_account_id",
+        "x_SourceReportedCost": "line_item_unblended_cost",
+        "x_SourceChargeType": "line_item_line_item_type",
+        "x_CostCenter": "resource_tags_user_cost_center",
+        "x_Department": "resource_tags_user_department",
+        "x_Environment": "resource_tags_user_environment",
+        "x_Workload": "resource_tags_user_workload"
+    },
+
+    "constant_mappings": {
+        "Provider": "AWS"
+    },
+
+    "derived_columns": [
+        "BilledCost",
+        "EffectiveCost",
+        "ListCost",
+        "ListUnitPrice",
+        "ContractedCost",
+        "ContractedUnitPrice",
+        "ConsumedQuantity",
+        "ConsumedUnit",
+        "PricingQuantity",
+        "PricingUnit",
+        "PricingCategory",
+        "ChargeCategory",
+        "ChargeClass",
+        "ChargeFrequency",
+        "CommitmentDiscountCategory",
+        "CommitmentDiscountId",
+        "CommitmentDiscountStatus",
+        "CommitmentDiscountType",
+        "InvoiceIssuer",
+        "Publisher",
+        "RegionId",
+        "RegionName",
+        "ResourceType",
+        "ServiceCategory",
+        "ServiceName",
+        "Tags",
+        "x_SourceRecordId",
+        "x_SourceGranularity",
+        "x_UsageDate"
+    ],
+
+    "unavailable_columns": [
+        "BillingAccountName",
+        "SubAccountName",
+        "ResourceName",
+        "SkuId",
+        "SkuPriceId",
+        "CommitmentDiscountName"
+    ]
+}

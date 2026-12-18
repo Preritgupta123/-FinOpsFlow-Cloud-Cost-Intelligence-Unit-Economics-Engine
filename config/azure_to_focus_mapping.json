@@ -1,0 +1,69 @@
+
+{
+    "source_provider": "Azure",
+    "focus_version": "1.0",
+
+    "direct_mappings": {
+        "BillingAccountId": "BillingAccountId",
+        "BillingAccountName": "BillingAccountName",
+        "BillingCurrency": "BillingCurrencyCode",
+        "ResourceId": "ResourceId",
+        "ResourceName": "ResourceName",
+        "SubAccountId": "SubscriptionId",
+        "SubAccountName": "SubscriptionName",
+        "x_SourceReportedCost": "CostInBillingCurrency",
+        "x_SourceChargeType": "ChargeType",
+        "x_CostCenter": "CostCenter",
+        "x_UsageDate": "Date"
+    },
+
+    "constant_mappings": {
+        "Provider": "Azure",
+        "x_SourceGranularity": "Daily"
+    },
+
+    "derived_columns": [
+        "BilledCost",
+        "EffectiveCost",
+        "ListCost",
+        "ListUnitPrice",
+        "ContractedCost",
+        "ContractedUnitPrice",
+        "ConsumedQuantity",
+        "ConsumedUnit",
+        "PricingQuantity",
+        "PricingUnit",
+        "PricingCategory",
+        "BillingPeriodStart",
+        "BillingPeriodEnd",
+        "ChargePeriodStart",
+        "ChargePeriodEnd",
+        "ChargeCategory",
+        "ChargeClass",
+        "ChargeDescription",
+        "ChargeFrequency",
+        "CommitmentDiscountCategory",
+        "CommitmentDiscountId",
+        "CommitmentDiscountName",
+        "CommitmentDiscountStatus",
+        "CommitmentDiscountType",
+        "InvoiceIssuer",
+        "RegionId",
+        "RegionName",
+        "ResourceType",
+        "ServiceCategory",
+        "ServiceName",
+        "Tags",
+        "x_SourceRecordId",
+        "x_Department",
+        "x_Environment",
+        "x_Workload"
+    ],
+
+    "unavailable_columns": [
+        "AvailabilityZone",
+        "Publisher",
+        "SkuId",
+        "SkuPriceId"
+    ]
+}

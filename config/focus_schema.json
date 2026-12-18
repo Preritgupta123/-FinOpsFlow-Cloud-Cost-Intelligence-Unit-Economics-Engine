@@ -1,0 +1,87 @@
+
+{
+    "focus_version": "1.0",
+
+    "decimal_type": {
+        "precision": 38,
+        "scale": 23
+    },
+
+    "timestamp_type": {
+        "unit": "us",
+        "timezone": "UTC"
+    },
+
+    "decimal_columns": [
+        "BilledCost",
+        "ConsumedQuantity",
+        "ContractedCost",
+        "ContractedUnitPrice",
+        "EffectiveCost",
+        "ListCost",
+        "ListUnitPrice",
+        "PricingQuantity"
+    ],
+
+    "timestamp_columns": [
+        "BillingPeriodStart",
+        "BillingPeriodEnd",
+        "ChargePeriodStart",
+        "ChargePeriodEnd"
+    ],
+
+    "string_columns": [
+        "AvailabilityZone",
+        "BillingAccountId",
+        "BillingAccountName",
+        "BillingCurrency",
+        "ChargeCategory",
+        "ChargeClass",
+        "ChargeDescription",
+        "ChargeFrequency",
+        "CommitmentDiscountCategory",
+        "CommitmentDiscountId",
+        "CommitmentDiscountName",
+        "CommitmentDiscountStatus",
+        "CommitmentDiscountType",
+        "ConsumedUnit",
+        "InvoiceIssuer",
+        "PricingCategory",
+        "PricingUnit",
+        "Provider",
+        "Publisher",
+        "RegionId",
+        "RegionName",
+        "ResourceId",
+        "ResourceName",
+        "ResourceType",
+        "ServiceCategory",
+        "ServiceName",
+        "SkuId",
+        "SkuPriceId",
+        "SubAccountId",
+        "SubAccountName"
+    ],
+
+    "json_columns": [
+        "Tags"
+    ],
+
+    "extension_columns": {
+        "decimal": [
+            "x_SourceReportedCost"
+        ],
+        "date": [
+            "x_UsageDate"
+        ],
+        "string": [
+            "x_SourceChargeType",
+            "x_SourceRecordId",
+            "x_SourceGranularity",
+            "x_CostCenter",
+            "x_Department",
+            "x_Environment",
+            "x_Workload"
+        ]
+    }
+}
