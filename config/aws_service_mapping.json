@@ -1,0 +1,19 @@
+
+{
+    "AmazonEC2": ["Amazon EC2", "Compute"],
+    "AmazonS3": ["Amazon S3", "Storage"],
+    "AmazonGuardDuty": ["Amazon GuardDuty", "Security"],
+    "AWSCloudTrail": ["AWS CloudTrail", "Management and Governance"],
+    "AWSGlue": ["AWS Glue", "Analytics"],
+    "AmazonQuickSight": ["Amazon QuickSight", "Analytics"],
+    "AmazonSNS": ["Amazon SNS", "Integration"],
+    "AWSEvents": ["Amazon CloudWatch Events", "Integration"],
+    "awskms": ["AWS Key Management Service", "Security"],
+    "AmazonRDS": ["Amazon RDS", "Databases"],
+    "AWSQueueService": ["Amazon SQS", "Integration"],
+    "AWSBudgets": ["AWS Budgets", "Management and Governance"],
+    "AmazonGlacier": ["Amazon Glacier", "Storage"],
+    "AWSConfig": ["AWS Config", "Management and Governance"],
+    "AmazonAthena": ["Amazon Athena", "Analytics"],
+    "AmazonCloudWatch": ["Amazon CloudWatch", "Management and Governance"]
+}
