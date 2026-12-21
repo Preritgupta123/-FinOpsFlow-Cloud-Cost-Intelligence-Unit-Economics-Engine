@@ -1,0 +1,58 @@
+{
+    "Storage": [
+        "Storage",
+        "Backup"
+    ],
+    "Security": [
+        "Microsoft Defender for Cloud",
+        "Key Vault"
+    ],
+    "Networking": [
+        "Bandwidth",
+        "Virtual Network",
+        "Load Balancer",
+        "Azure DNS",
+        "Application Gateway",
+        "VPN Gateway",
+        "ExpressRoute"
+    ],
+    "Compute": [
+        "Virtual Machines",
+        "Virtual Machines Licenses",
+        "Azure Kubernetes Service",
+        "Container Instances",
+        "Functions"
+    ],
+    "Databases": [
+        "SQL Database",
+        "SQL Managed Instance",
+        "Azure Database for MySQL"
+    ],
+    "Analytics": [
+        "Azure Data Factory v2",
+        "Azure Synapse Analytics",
+        "Microsoft Fabric"
+    ],
+    "Management and Governance": [
+        "Insight and Analytics",
+        "Log Analytics",
+        "Azure Monitor"
+    ],
+    "Integration": [
+        "Event Grid",
+        "Service Bus",
+        "Logic Apps",
+        "API Management"
+    ],
+    "Web": [
+        "Azure App Service"
+    ],
+    "Developer Tools": [
+        "Container Registry",
+        "App Configuration",
+        "Azure Load Testing"
+    ],
+    "AI and Machine Learning": [
+        "Azure Cognitive Search"
+    ]
+}
