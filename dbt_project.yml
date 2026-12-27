@@ -1,0 +1,21 @@
+name: finopsflow
+
+version: '1.0.0'
+
+config-version: 2
+
+profile: finopsflow
+
+model-paths:
+  - models
+
+test-paths:
+  - dbt_tests
+
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  finopsflow:
+    +materialized: view

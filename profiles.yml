@@ -1,0 +1,12 @@
+finopsflow:
+  target: dev
+
+  outputs:
+    dev:
+      type: duckdb
+      path: data/processed/analytics/finops.duckdb
+      schema: analytics
+      threads: 4
+
+      settings:
+        TimeZone: UTC

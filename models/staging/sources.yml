@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: cloud_billing
+    schema: staging
+    description: Unified AWS and Azure billing data
+
+    tables:
+      - name: billing
+        description: Standardized multi-cloud billing records
+
+        columns:
+          - name: Provider
+            data_tests:
+              - not_null
+
+          - name: BilledCost
+            data_tests:
+              - not_null
+
+          - name: BillingCurrency
+            data_tests:
+              - not_null
+
+          - name: ChargePeriodStart
+            data_tests:
+              - not_null
+
+          - name: x_SourceRecordId
+            data_tests:
+              - not_null
