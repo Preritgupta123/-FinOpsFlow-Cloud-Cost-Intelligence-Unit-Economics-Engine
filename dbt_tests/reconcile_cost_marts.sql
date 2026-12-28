@@ -1,3 +1,12 @@
+{% set marts = [
+    'mart_provider_cost',
+    'mart_daily_cost',
+    'mart_service_cost',
+    'mart_cost_allocation',
+    'mart_pricing_commitment',
+    'mart_cost_anomaly'
+] %}
+
 WITH source_totals AS (
 
     SELECT
@@ -26,20 +35,22 @@ expected AS (
 
     CROSS JOIN (
         VALUES
-            ('mart_provider_cost'),
-            ('mart_daily_cost'),
-            ('mart_service_cost')
+
+        {% for mart in marts %}
+
+            ('{{ mart }}')
+
+            {% if not loop.last %},{% endif %}
+
+        {% endfor %}
+
     ) AS names(mart)
 
 ),
 
 actual AS (
 
-    {% for mart in [
-        'mart_provider_cost',
-        'mart_daily_cost',
-        'mart_service_cost'
-    ] %}
+    {% for mart in marts %}
 
         SELECT
             '{{ mart }}' AS mart,
@@ -67,9 +78,7 @@ actual AS (
 missing AS (
 
     SELECT * FROM expected
-
     EXCEPT ALL
-
     SELECT * FROM actual
 
 ),
@@ -77,9 +86,7 @@ missing AS (
 unexpected AS (
 
     SELECT * FROM actual
-
     EXCEPT ALL
-
     SELECT * FROM expected
 
 )
