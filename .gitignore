@@ -49,3 +49,8 @@ target/
 logs/
 dbt_packages/
 .user.yml
+
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+dashboard/frontend/.vite/
+dashboard/__pycache__/
