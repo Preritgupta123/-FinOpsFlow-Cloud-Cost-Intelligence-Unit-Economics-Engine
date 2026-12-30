@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import CostCharts from './components/CostChart'
+import UnitEconomics from './components/UnitEconomics'
+import CostAllocation from './components/CostAllocation'
+import PricingCommitment from './components/PricingCommitment'
+import AnomalyDetection from './components/AnomalyDetection'
 
 function formatCurrency(value, currency = 'USD') {
   if (value === null || value === undefined) {
@@ -242,6 +246,10 @@ function App() {
         </section>
         
         <CostCharts selected={selected} />
+        <UnitEconomics selected={selected} />
+        <CostAllocation selected={selected} />
+        <PricingCommitment selected={selected} />
+        <AnomalyDetection selected={selected} />
         <footer>
           FinOpsFlow · Historical billing data · DuckDB + dbt
         </footer>

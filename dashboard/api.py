@@ -107,3 +107,39 @@ def service_cost():
         ORDER BY provider, billing_start,
                  total_billed_cost DESC
     """)
+@app.get("/api/unit-economics")
+def unit_economics():
+    return query_database("""
+        SELECT *
+        FROM analytics.mart_unit_economics
+        ORDER BY provider, billing_start, charge_date
+    """)
+
+
+@app.get("/api/cost-allocation")
+def cost_allocation():
+    return query_database("""
+        SELECT *
+        FROM analytics.mart_cost_allocation
+        ORDER BY provider, billing_start,
+                 total_billed_cost DESC
+    """)
+
+
+@app.get("/api/pricing-commitment")
+def pricing_commitment():
+    return query_database("""
+        SELECT *
+        FROM analytics.mart_pricing_commitment
+        ORDER BY provider, billing_start,
+                 pricing_category
+    """)
+
+
+@app.get("/api/cost-anomaly")
+def cost_anomaly():
+    return query_database("""
+        SELECT *
+        FROM analytics.mart_cost_anomaly
+        ORDER BY provider, billing_start, charge_date
+    """)
