@@ -435,6 +435,40 @@ Stop the API server before rebuilding the database or dbt models.
 - [dbt Analytical Modeling](docs/dbt_analytics.md)
 - [FinOps Intelligence](docs/finops_intelligence.md)
 
+
+### Automated API Testing
+
+FinOpsFlow includes automated API tests using Pytest,
+FastAPI TestClient, HTTPX2 and temporary DuckDB databases.
+
+The API test suite validates:
+
+- Warehouse health and connectivity
+- Provider-level cost summaries
+- Daily and service-level cost responses
+- Unit economics responses
+- Cost allocation responses
+- Pricing and commitment information
+- Cost anomaly classifications
+- Missing warehouse error handling (HTTP 503)
+- Invalid endpoint error handling (HTTP 404)
+- Financial data serialization and null preservation
+
+Tests use isolated synthetic data without modifying
+the original analytical warehouse.
+
+### Latest Test Results
+
+| Test Category | Passed |
+|---|---:|
+| Existing Python tests | 100 |
+| Automated API tests | 10 |
+| Total Python tests | 110 |
+| dbt data tests | 7 |
+| Total dbt build operations | 20 |
+
+All regression checks completed successfully.
+
 ## Author
 
 **Prerit Gupta**
