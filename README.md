@@ -105,9 +105,11 @@ unused reservation commitment cost separately.
 | Financial decimal precision | DECIMAL(38,23) |
 | Cloud providers | 2 |
 | dbt models | 12 |
-| dbt data tests | 7 |
+| dbt data tests | 11 |
 | REST API endpoints | 8 |
-| Python tests passed | 100 |
+| Automated API tests | 10 |
+| Python tests passed | 110 |
+
 
 ## Financial Summary
 
